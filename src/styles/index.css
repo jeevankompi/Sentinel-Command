@@ -1,0 +1,434 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    @apply bg-matte-black text-tactical-100 font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading uppercase tracking-wider;
+  }
+
+  ::selection {
+    @apply bg-army-green-600 text-white;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-matte-black-dark;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-army-green-700 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-army-green-600;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-8 py-3 bg-army-green-600 text-white font-heading uppercase tracking-widest 
+           border-2 border-army-green-500 rounded
+           transition-all duration-300 ease-out
+           hover:bg-army-green-500 hover:shadow-lg hover:shadow-army-green-600/30
+           active:scale-95
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply px-8 py-3 bg-transparent text-army-green-400 font-heading uppercase tracking-widest
+           border-2 border-army-green-600 rounded
+           transition-all duration-300 ease-out
+           hover:bg-army-green-600/20 hover:border-army-green-500 hover:text-army-green-300
+           active:scale-95;
+  }
+
+  .btn-accent {
+    @apply px-8 py-3 bg-accent-orange-600 text-white font-heading uppercase tracking-widest
+           border-2 border-accent-orange-500 rounded
+           transition-all duration-300 ease-out
+           hover:bg-accent-orange-500 hover:shadow-lg hover:shadow-accent-orange-600/30
+           active:scale-95;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-matte-black-light border-2 border-tactical-800 rounded
+           text-tactical-100 font-body placeholder-tactical-600
+           transition-all duration-300 ease-out
+           focus:outline-none focus:border-army-green-500 focus:shadow-lg focus:shadow-army-green-600/20;
+  }
+
+  .card {
+    @apply bg-matte-black-light border border-tactical-800 rounded-lg p-6
+           transition-all duration-300 ease-out
+           hover:border-army-green-700 hover:shadow-xl hover:shadow-army-green-900/20;
+  }
+
+  .card-glow {
+    @apply card hover:shadow-army-green-600/30 hover:border-army-green-600;
+  }
+
+  .nav-link {
+    @apply text-tactical-400 font-heading uppercase tracking-wider text-sm
+           transition-all duration-300
+           hover:text-army-green-400
+           relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5
+           after:bg-army-green-500 after:transition-all after:duration-300
+           hover:after:w-full;
+  }
+
+  .nav-link-active {
+    @apply text-army-green-400 after:w-full;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl lg:text-5xl font-heading font-bold uppercase tracking-wider
+           text-transparent bg-clip-text bg-gradient-to-r from-army-green-400 to-army-green-600;
+  }
+
+  .gradient-border {
+    @apply relative rounded-lg;
+  }
+
+  .gradient-border::before {
+    content: '';
+    @apply absolute -inset-px rounded-lg bg-gradient-to-r from-army-green-600 via-army-green-400 to-army-green-600
+           -z-10 opacity-0 transition-opacity duration-300;
+  }
+
+  .gradient-border:hover::before {
+    @apply opacity-100;
+  }
+}
+
+@layer utilities {
+  .text-shadow-glow {
+    text-shadow: 0 0 20px rgba(74, 107, 76, 0.5), 0 0 40px rgba(74, 107, 76, 0.3);
+  }
+
+  .animate-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Theme variations */
+.theme-dark {
+  --bg-primary: #121212;
+  --bg-secondary: #1e1e1e;
+  --text-primary: #e7e7e7;
+  --accent: #4a6b4c;
+}
+
+.theme-tactical {
+  --bg-primary: #111a12;
+  --bg-secondary: #1a261b;
+  --text-primary: #c7d7c8;
+  --accent: #729475;
+}
+
+.theme-high-contrast {
+  --bg-primary: #000000;
+  --bg-secondary: #0a0a0a;
+  --text-primary: #ffffff;
+  --accent: #f97316;
+}
+
+/* Accessibility Mode - Clean High Contrast Theme */
+.a11y-active,
+.accessibility-mode {
+  /* Clean, modern color scheme */
+  --a11y-bg: #0a0f0a;
+  --a11y-bg-card: #141f14;
+  --a11y-text: #ffffff;
+  --a11y-text-muted: #b8d4b8;
+  --a11y-accent: #5ce65c;
+  --a11y-accent-secondary: #3db83d;
+  --a11y-border: #2d4a2d;
+  
+  background-color: var(--a11y-bg) !important;
+}
+
+/* All text white for max visibility */
+.a11y-active,
+.a11y-active p,
+.a11y-active span:not(.text-transparent),
+.a11y-active label,
+.a11y-active li,
+.a11y-active div,
+.accessibility-mode,
+.accessibility-mode p,
+.accessibility-mode span:not(.text-transparent),
+.accessibility-mode label,
+.accessibility-mode li,
+.accessibility-mode div {
+  color: var(--a11y-text) !important;
+}
+
+/* Gradient text - keep transparent for gradient to show */
+.a11y-active .text-transparent.bg-clip-text,
+.accessibility-mode .text-transparent.bg-clip-text {
+  color: transparent !important;
+  background-image: linear-gradient(to right, var(--a11y-accent), #7fff7f, var(--a11y-accent)) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+}
+
+/* Logo area - keep text white */
+.a11y-active nav h1,
+.a11y-active nav .text-white,
+.accessibility-mode nav h1,
+.accessibility-mode nav .text-white {
+  color: #ffffff !important;
+}
+
+/* Headings - bright green accent */
+.a11y-active h1,
+.a11y-active h2,
+.a11y-active h3,
+.a11y-active h4,
+.accessibility-mode h1,
+.accessibility-mode h2,
+.accessibility-mode h3,
+.accessibility-mode h4 {
+  color: var(--a11y-accent) !important;
+  text-shadow: 0 0 30px rgba(92, 230, 92, 0.4);
+}
+
+/* Muted text still readable */
+.a11y-active .text-tactical-400,
+.a11y-active .text-tactical-500,
+.a11y-active .text-tactical-600,
+.accessibility-mode .text-tactical-400,
+.accessibility-mode .text-tactical-500,
+.accessibility-mode .text-tactical-600 {
+  color: var(--a11y-text-muted) !important;
+}
+
+/* Cards - dark green tint */
+.a11y-active .card,
+.a11y-active [class*="bg-matte-black-light"],
+.accessibility-mode .card,
+.accessibility-mode [class*="bg-matte-black-light"] {
+  background-color: var(--a11y-bg-card) !important;
+  border: 2px solid var(--a11y-border) !important;
+}
+
+/* Rounded cards */
+.a11y-active [class*="rounded-xl"],
+.accessibility-mode [class*="rounded-xl"] {
+  background-color: var(--a11y-bg-card) !important;
+  border-color: var(--a11y-border) !important;
+}
+
+/* Borders */
+.a11y-active [class*="border-tactical"],
+.a11y-active [class*="border-army"],
+.accessibility-mode [class*="border-tactical"],
+.accessibility-mode [class*="border-army"] {
+  border-color: var(--a11y-border) !important;
+}
+
+/* Primary buttons - bright green */
+.a11y-active .btn-primary,
+.a11y-active button[class*="bg-army-green-600"],
+.accessibility-mode .btn-primary,
+.accessibility-mode button[class*="bg-army-green-600"] {
+  background-color: var(--a11y-accent-secondary) !important;
+  border-color: var(--a11y-accent) !important;
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+.a11y-active .btn-primary:hover,
+.accessibility-mode .btn-primary:hover {
+  background-color: var(--a11y-accent) !important;
+}
+
+/* Secondary buttons */
+.a11y-active .btn-secondary,
+.accessibility-mode .btn-secondary {
+  border-color: var(--a11y-accent) !important;
+  color: var(--a11y-accent) !important;
+}
+
+/* Input fields */
+.a11y-active input,
+.a11y-active textarea,
+.a11y-active .input-field,
+.accessibility-mode input,
+.accessibility-mode textarea,
+.accessibility-mode .input-field {
+  background-color: var(--a11y-bg) !important;
+  border: 2px solid var(--a11y-border) !important;
+  color: var(--a11y-text) !important;
+}
+
+.a11y-active input:focus,
+.a11y-active textarea:focus,
+.accessibility-mode input:focus,
+.accessibility-mode textarea:focus {
+  border-color: var(--a11y-accent) !important;
+  box-shadow: 0 0 0 3px rgba(92, 230, 92, 0.3) !important;
+}
+
+.a11y-active input::placeholder,
+.accessibility-mode input::placeholder {
+  color: #6b8b6b !important;
+}
+
+/* Navigation */
+.a11y-active .nav-link,
+.accessibility-mode .nav-link {
+  color: var(--a11y-text-muted) !important;
+}
+
+.a11y-active .nav-link:hover,
+.a11y-active .nav-link-active,
+.accessibility-mode .nav-link:hover,
+.accessibility-mode .nav-link-active {
+  color: var(--a11y-accent) !important;
+}
+
+/* Green text elements */
+.a11y-active .text-army-green-400,
+.a11y-active .text-army-green-500,
+.a11y-active .text-army-green-600,
+.accessibility-mode .text-army-green-400,
+.accessibility-mode .text-army-green-500,
+.accessibility-mode .text-army-green-600 {
+  color: var(--a11y-accent) !important;
+}
+
+/* Background accent areas */
+.a11y-active [class*="bg-army-green-600\\/20"],
+.a11y-active [class*="bg-army-green-950"],
+.accessibility-mode [class*="bg-army-green-600\\/20"],
+.accessibility-mode [class*="bg-army-green-950"] {
+  background-color: rgba(92, 230, 92, 0.1) !important;
+}
+
+/* Icons - inherit color by default, accent where needed */
+.a11y-active svg.text-army-green-400,
+.a11y-active svg.text-army-green-500,
+.a11y-active svg.text-army-green-600,
+.accessibility-mode svg.text-army-green-400,
+.accessibility-mode svg.text-army-green-500,
+.accessibility-mode svg.text-army-green-600 {
+  color: var(--a11y-accent) !important;
+}
+
+/* Small icons inside content areas - accent green */
+.a11y-active .card svg,
+.a11y-active section svg:not([class*="text-white"]),
+.accessibility-mode .card svg,
+.accessibility-mode section svg:not([class*="text-white"]) {
+  color: var(--a11y-accent) !important;
+}
+
+/* White icons must stay white (e.g., logo icon on green bg) */
+.a11y-active .text-white svg,
+.a11y-active svg.text-white,
+.a11y-active [class*="bg-army-green"] svg,
+.a11y-active [class*="bg-accent-orange"] svg,
+.accessibility-mode .text-white svg,
+.accessibility-mode svg.text-white,
+.accessibility-mode [class*="bg-army-green"] svg,
+.accessibility-mode [class*="bg-accent-orange"] svg {
+  color: #ffffff !important;
+}
+
+/* Progress bars */
+.a11y-active [class*="bg-army-green-600"]:not(button),
+.accessibility-mode [class*="bg-army-green-600"]:not(button) {
+  background-color: var(--a11y-accent) !important;
+}
+
+/* Focus states */
+.a11y-active *:focus,
+.accessibility-mode *:focus {
+  outline: 2px solid var(--a11y-accent) !important;
+  outline-offset: 2px !important;
+}
+
+/* Footer */
+.a11y-active footer,
+.accessibility-mode footer {
+  background-color: #050a05 !important;
+  border-top-color: var(--a11y-border) !important;
+}
+
+/* Toggle switch active state */
+.a11y-active button[class*="bg-army-green-600"],
+.accessibility-mode button[class*="bg-army-green-600"] {
+  background-color: var(--a11y-accent) !important;
+}
+
+/* Selection */
+.a11y-active ::selection,
+.accessibility-mode ::selection {
+  background: var(--a11y-accent) !important;
+  color: #000000 !important;
+}
+
+/* Orange accent elements stay orange but brighter */
+.a11y-active .text-accent-orange-400,
+.a11y-active .text-accent-orange-500,
+.accessibility-mode .text-accent-orange-400,
+.accessibility-mode .text-accent-orange-500 {
+  color: #ff9f43 !important;
+}
+
+/* Theme selector highlighted box - darker green for readability */
+.a11y-active button[class*="bg-army-green-600\\/10"],
+.a11y-active [class*="bg-army-green-600\\/10"],
+.accessibility-mode button[class*="bg-army-green-600\\/10"],
+.accessibility-mode [class*="bg-army-green-600\\/10"] {
+  background-color: rgba(30, 60, 30, 0.6) !important;
+  border-color: var(--a11y-accent) !important;
+}
+
+/* Ensure text inside selected theme box is white */
+.a11y-active button[class*="bg-army-green-600\\/10"] span,
+.accessibility-mode button[class*="bg-army-green-600\\/10"] span {
+  color: #ffffff !important;
+}
+
+.a11y-active button[class*="bg-army-green-600\\/10"] .text-tactical-600,
+.accessibility-mode button[class*="bg-army-green-600\\/10"] .text-tactical-600 {
+  color: #a0c4a0 !important;
+}
+
+/* Check icon circle - darker green */
+.a11y-active .bg-army-green-600.rounded-full,
+.accessibility-mode .bg-army-green-600.rounded-full {
+  background-color: #2d5a2d !important;
+}
+
+/* Navbar background */
+.a11y-active nav,
+.accessibility-mode nav {
+  background-color: rgba(10, 15, 10, 0.95) !important;
+  border-bottom-color: var(--a11y-border) !important;
+}
